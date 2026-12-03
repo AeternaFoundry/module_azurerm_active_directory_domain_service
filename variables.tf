@@ -100,6 +100,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.active_directory_domain_services : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.active_directory_domain_services : (
+        can(regex("^(([0-9a-zA-Z])|(([0-9a-zA-Z][0-9a-zA-Z-]{0,28}[0-9a-zA-Z])))(\\.[0-9a-zA-Z-]+)+$", v.domain_name))
+      )
+    ])
+    error_message = "must be a valid FQDN and the first element must be 15 or fewer characters"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.active_directory_domain_services : (
         contains(["Standard", "Enterprise", "Premium"], v.sku)
       )
     ])
@@ -129,6 +145,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 9 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
