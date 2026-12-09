@@ -45,5 +45,15 @@ resource "azurerm_active_directory_domain_service" "active_directory_domain_serv
       tls_v1_enabled                  = security.value.tls_v1_enabled
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

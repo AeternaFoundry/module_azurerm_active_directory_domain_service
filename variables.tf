@@ -30,6 +30,11 @@ Optional:
         - sync_ntlm_passwords (optional)
         - sync_on_prem_passwords (optional)
         - tls_v1_enabled (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -63,6 +68,12 @@ EOT
       sync_ntlm_passwords             = optional(bool)
       sync_on_prem_passwords          = optional(bool)
       tls_v1_enabled                  = optional(bool)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
